@@ -1,0 +1,26 @@
+/* EMBERFALL TACTICS — full-viewport stage, canvas letterboxed, no external assets. */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:#0b0e1a;overflow:hidden}
+body{
+  font-family:Georgia,'Times New Roman',serif;color:#f3e5c3;
+  background:
+    radial-gradient(1200px 600px at 50% -10%,#2a2140 0%,transparent 60%),
+    radial-gradient(900px 500px at 85% 110%,#3a1d16 0%,transparent 55%),
+    linear-gradient(180deg,#0b0e1a,#120d18 70%,#0a0812);
+}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#game{
+  width:min(100vw,calc(100vh * 16 / 9));
+  height:min(100vh,calc(100vw * 9 / 16));
+  display:block;outline:none;cursor:pointer;
+  box-shadow:0 24px 90px rgba(0,0,0,.75),0 0 0 1px rgba(255,190,90,.18);
+  background:#141021;
+}
+#game:focus-visible{box-shadow:0 24px 90px rgba(0,0,0,.75),0 0 0 2px #ffb347}
+#fallback{
+  position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+  margin:0;padding:6px 14px;font-size:13px;letter-spacing:.02em;
+  color:rgba(243,229,195,.55);pointer-events:none;text-align:center;
+  max-width:92vw;
+}
+@media (max-aspect-ratio:16/9){#fallback{display:none}}
